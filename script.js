@@ -43,6 +43,11 @@ function renderHistory() {
   const el = document.getElementById('history');
   el.innerHTML = history.map(h => `<div>${h.expr} = <strong>${h.result}</strong></div>`).join('');
 }
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (t.id === 'clearHistory') { history.length = 0; renderHistory(); }
+  // ... السطر القديم يبقى
+});
 
 document.addEventListener('click', (e) => {
   const t = e.target;
